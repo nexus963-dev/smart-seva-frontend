@@ -1,8 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaClock, FaHeadset } from 'react-icons/fa'
 import { useUser, SignInButton } from '@clerk/nextjs'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function Contact() {
   const { isSignedIn, user } = useUser()
@@ -15,14 +14,14 @@ export default function Contact() {
   })
 
   // Pre-fill form if user is signed in
-  useState(() => {
+  useEffect(() => {
     if (isSignedIn && user) {
       setFormData(prev => ({
         ...prev,
         name: user.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : '',
       }))
     }
-  })
+  }, [isSignedIn, user])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

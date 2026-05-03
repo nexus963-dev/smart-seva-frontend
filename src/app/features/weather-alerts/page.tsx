@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image'
 import { useState } from "react";
 
 // TypeScript interfaces for better type safety
@@ -156,9 +157,11 @@ export default function WeatherWidget() {
               </div>
               <div className="text-right">
                 <div className="flex items-center gap-2">
-                  <img 
-                    src={`https:${weather.current.condition.icon}`} 
+                  <Image
+                    src={`https:${weather.current.condition.icon}`}
                     alt={weather.current.condition.text}
+                    width={64}
+                    height={64}
                     className="w-16 h-16"
                   />
                   <span className="text-4xl font-bold text-blue-600">
@@ -208,9 +211,11 @@ export default function WeatherWidget() {
                   <p className="text-sm font-semibold text-gray-600 mb-2">
                     {idx === 0 ? 'Today' : new Date(day.date).toLocaleDateString('en', { weekday: 'short' })}
                   </p>
-                  <img 
-                    src={`https:${day.day.condition.icon}`} 
+                  <Image
+                    src={`https:${day.day.condition.icon}`}
                     alt={day.day.condition.text}
+                    width={48}
+                    height={48}
                     className="w-12 h-12 mx-auto mb-2"
                   />
                   <p className="text-xs text-gray-600 mb-2">{day.day.condition.text}</p>

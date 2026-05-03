@@ -1,19 +1,14 @@
 'use client'
 import { motion } from 'framer-motion'
-import { useUser, useAuth, SignInButton, UserButton } from '@clerk/nextjs'
-import { useState } from 'react'
+import { useUser, SignInButton, UserButton } from '@clerk/nextjs'
 
 export default function Hero() {
   const { isSignedIn, user } = useUser()
-  const { signOut } = useAuth()
-  const [showWelcome, setShowWelcome] = useState(false)
 
   const handleStartFarming = () => {
     if (isSignedIn) {
       // Redirect to dashboard or main app
       window.location.href = '/dashboard'
-    } else {
-      setShowWelcome(true)
     }
   }
 

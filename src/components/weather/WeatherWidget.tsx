@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image'
 import { useState } from "react";
 import { fetchWeather } from "@/utils/weather";
 
@@ -25,7 +26,7 @@ export default function WeatherWidget() {
     try {
       const data = await fetchWeather(city);
       setWeather(data);
-    } catch (err) {
+    } catch {
       setErrorMsg("Could not fetch weather. Please check the city name.");
     } finally {
       setLoading(false);
@@ -62,7 +63,7 @@ export default function WeatherWidget() {
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <h3 className="text-xl font-bold mb-2">{weather.location}, {weather.region}</h3>
             <p className="flex items-center space-x-2">
-              <img src={weather.icon} alt={weather.condition} className="w-12 h-12" />
+              <Image src={weather.icon} alt={weather.condition} width={48} height={48} className="w-12 h-12" />
               <span className="text-3xl font-semibold">{weather.temperature}°C</span>
             </p>
             <p className="text-green-600 mt-2">{weather.condition}</p>

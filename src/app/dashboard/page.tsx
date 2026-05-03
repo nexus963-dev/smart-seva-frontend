@@ -3,7 +3,7 @@ import { useUser, useAuth } from '@clerk/nextjs'
 import { redirect } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaSun, FaChartLine, FaVideo, FaSearch, FaRobot, FaBell, FaSignOutAlt, FaUser } from 'react-icons/fa'
+import { FaSun, FaChartLine, FaVideo, FaRobot, FaBell, FaSignOutAlt, FaUser } from 'react-icons/fa'
 import { useState } from 'react'
 
 interface DashboardFeature {

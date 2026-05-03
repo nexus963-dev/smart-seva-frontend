@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react';
 
 interface SearchResult {
@@ -164,7 +165,13 @@ export default function VideoSearchPage() {
               rel="noopener noreferrer"
               className="block rounded-lg overflow-hidden shadow-md hover:shadow-xl transition"
             >
-              <img src={item.thumbnail} alt={item.title} className="w-full h-48 object-cover" />
+              <Image
+                src={item.thumbnail || ''}
+                alt={item.title}
+                width={480}
+                height={270}
+                className="w-full h-48 rounded-t-lg object-cover"
+              />
               <div className="p-3 bg-white">
                 <h3 className="text-lg font-semibold text-green-800 mb-1">{item.title}</h3>
                 <p className="text-sm text-gray-600">{item.description}</p>
