@@ -42,7 +42,7 @@ interface WeatherData {
 }
 
 // Updated fetch function to get complete weather data
-export async function fetchWeather(location: string): Promise<WeatherData> {
+async function fetchWeather(location: string): Promise<WeatherData> {
   const apikey = process.env.NEXT_PUBLIC_WEATHERAPI_KEY;
   if (!apikey) {
     throw new Error('Weather API key is not defined');
@@ -232,7 +232,7 @@ export default function WeatherWidget() {
       {/* Tips Section */}
       <div className="mt-8 p-4 bg-green-50 border border-green-200 rounded-lg">
         <p className="text-sm text-green-700">
-          💡 <strong>Tip:</strong> You can search by city name (e.g., "Mumbai"), coordinates (e.g., "18.5204,73.8567"), 
+          💡 <strong>Tip:</strong> You can search by city name (e.g., &quot;Mumbai&quot;), coordinates (e.g., &quot;18.5204,73.8567&quot;), 
           or postal code for more accurate results for your farm location.
         </p>
       </div>

@@ -23,6 +23,21 @@ export default function VideoSearchPage() {
   const API_KEY_GOOGLE = process.env.NEXT_PUBLIC_GOOGLE_CSE_API_KEY;
   const CX = process.env.NEXT_PUBLIC_GOOGLE_CSE_ID; // Custom Search Engine ID
 
+  type YouTubeApiItem = {
+    snippet: {
+      title: string;
+      description: string;
+      thumbnails: {
+        medium: {
+          url: string;
+        };
+      };
+    };
+    id: {
+      videoId: string;
+    };
+  };
+
   // Function to fetch YouTube videos
   const fetchVideos = async (searchText: string) => {
     if (!API_KEY_YT || !CX) {
@@ -39,15 +54,15 @@ export default function VideoSearchPage() {
       if (data.error) {
         throw new Error(data.error.message);
       }
-      const videos: SearchResult[] = data.items.map((item: any) => ({
+      const videos: SearchResult[] = data.items.map((item: YouTubeApiItem) => ({
         title: item.snippet.title,
         description: item.snippet.description,
         thumbnail: item.snippet.thumbnails.medium.url,
         videoId: item.id.videoId,
       }));
       setResults(videos);
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch videos');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to fetch videos');
     }
     setLoading(false);
   };
@@ -68,14 +83,19 @@ export default function VideoSearchPage() {
       if (data.error) {
         throw new Error(data.error.message);
       }
-      const resultsData: SearchResult[] = data.items.map((item: any) => ({
+      type GoogleSearchItem = {
+        title: string;
+        snippet: string;
+        link: string;
+      };
+      const resultsData: SearchResult[] = data.items.map((item: GoogleSearchItem) => ({
         title: item.title,
         description: item.snippet,
         link: item.link,
       }));
       setResults(resultsData);
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch results');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to fetch results');
     }
     setLoading(false);
   };

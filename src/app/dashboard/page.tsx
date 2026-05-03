@@ -26,7 +26,7 @@ const dashboardFeatures: DashboardFeature[] = [
   {
     icon: "/images/agriculture-crop-cropduster-svgrepo-com.svg",
     title: "Weather & Alerts",
-    desc: "Check today's weather and get extreme weather warnings",
+    desc: "Check today&apos;s weather and get extreme weather warnings",
     link: "/features/weather-alerts",
     bgColor: "from-yellow-500 to-orange-500"
   },
@@ -109,7 +109,7 @@ export default function Dashboard() {
                 🙏 नमस्ते {user?.firstName || 'किसान भाई'}!
               </h1>
               <p className="text-green-100 text-base sm:text-lg">
-                Welcome to your Smart Kisan Seva dashboard - Let's make farming smarter today
+                Welcome to your Smart Kisan Seva dashboard - Let&apos;s make farming smarter today
               </p>
             </div>
             
@@ -191,7 +191,7 @@ export default function Dashboard() {
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
           <h2 className="text-xl font-semibold text-blue-800 mb-4 flex items-center">
             <FaBell className="mr-2" />
-            आज की खास बातें (Today's Highlights)
+            आज की खास बातें (Today&apos;s Highlights)
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="bg-white rounded-lg p-4 border-l-4 border-yellow-500">

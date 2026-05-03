@@ -74,7 +74,7 @@ export default function Testimonials() {
                   ))}
                 </div>
                 <p className="text-gray-600 italic mb-6 text-lg">
-                  "{testimonials[activeIndex].content}"
+                  &quot;{testimonials[activeIndex].content}&quot;
                 </p>
                 <h4 className="text-xl font-bold text-gray-800">
                   {testimonials[activeIndex].name}

@@ -33,20 +33,13 @@ export default function MandiPricePage() {
       
       if (result.success) {
         setPriceData(result.data);
-        toast({
-          title: "Success",
-          description: "Price data fetched successfully",
-        });
+        toast.success('Price data fetched successfully');
       } else {
         throw new Error('No data available');
       }
     } catch (error) {
       console.error('Error fetching prices:', error);
-      toast({
-        title: "Error",
-        description: "Failed to fetch price data. Please try again.",
-        variant: "destructive",
-      });
+      toast.error('Failed to fetch price data. Please try again.');
     } finally {
       setLoading(false);
     }

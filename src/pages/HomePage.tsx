@@ -124,7 +124,7 @@ export default function Home() {
           Ready to harvest success with technology?
         </h2>
         <p className="text-base sm:text-lg mb-6">
-          Join 10,000+ farmers using Smart Kisan Seva — it's 100% free for life.
+          Join 10,000+ farmers using Smart Kisan Seva — it&apos;s 100% free for life.
         </p>
         <Link href="/signup">
           <button className="bg-white text-green-700 px-6 py-3 text-lg font-semibold rounded-xl hover:bg-lime-200 shadow-md transition">
